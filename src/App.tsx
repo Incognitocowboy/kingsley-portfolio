@@ -39,6 +39,7 @@ export default function App() {
 
   return (
     <>
+      <a className="skip-link" href="#mixes">Skip to content</a>
       <Cursor />
       <Nav />
       <Hero />

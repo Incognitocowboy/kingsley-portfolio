@@ -29,7 +29,7 @@ export default function Footer() {
         ))}
         <a className="btn" aria-label="View CV" title="CV" {...cvLinkProps()}>CV</a>
       </div>
-      © {new Date().getFullYear()} {profile.name}
+      © {new Date().getFullYear()} {profile.fullName}
     </footer>
   );
 }

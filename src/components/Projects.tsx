@@ -13,7 +13,7 @@ function Card({ p, i }: { p: Project; i: number }) {
   const ext = { target: '_blank', rel: 'noopener' };
   return (
     <article
-      className="mix reveal"
+      className={`mix reveal${i < 2 ? ' feature' : ''}`}
       style={{ '--mc': p.color, '--cover': p.cover, transitionDelay: `${(i % 3) * 80}ms` } as React.CSSProperties}
       onPointerMove={tilt} onPointerLeave={(e) => { e.currentTarget.style.transform = ''; }}
     >
@@ -24,6 +24,7 @@ function Card({ p, i }: { p: Project; i: number }) {
           : <span className="soon">Link coming soon</span>}
       </div>
       <h3>{p.url ? <a href={p.url} {...ext} style={{ color: 'inherit', textDecoration: 'none' }}>{p.title} ↗</a> : p.title}</h3>
+      <p className="blurb">{p.blurb}</p>
       <div className="meta"><span>{p.stack}</span><span>{p.year}</span></div>
       <div className="wave">{bars}</div>
     </article>

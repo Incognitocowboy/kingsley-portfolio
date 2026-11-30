@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { links } from '../data/content';
 
 const OPEN_EVENT = 'cv:open';
@@ -34,20 +35,30 @@ export default function CvViewer() {
 
   useEffect(() => {
     if (!open) return;
+    // The viewer renders outside #root, so making #root inert keeps
+    // keyboard focus and screen readers inside the dialog while it's open.
+    const root = document.getElementById('root');
     document.body.classList.add('cv-open');
+    if (root) root.inert = true;
     closeBtn.current?.focus();
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
     addEventListener('keydown', onKey);
     return () => {
       document.body.classList.remove('cv-open');
+      if (root) root.inert = false;
       removeEventListener('keydown', onKey);
       (lastFocus.current as HTMLElement | null)?.focus?.();
     };
   }, [open]);
 
+  // Esc also closes the viewer while focus is inside the resume page.
+  const onFrameLoad = (e: React.SyntheticEvent<HTMLIFrameElement>) => {
+    e.currentTarget.contentWindow?.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') setOpen(false); });
+  };
+
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div className="cv-overlay" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
       <div className="cv-modal" role="dialog" aria-modal="true" aria-label="Resume">
         <div className="cv-bar">
@@ -55,11 +66,12 @@ export default function CvViewer() {
           <div className="cv-actions">
             <a className="btn" href={links.cv} download="Kingsley-Ani-Resume.pdf">↓ PDF</a>
             <a className="btn" href={links.resume} target="_blank" rel="noopener">Open ↗</a>
-            <button className="btn" ref={closeBtn} onClick={() => setOpen(false)} aria-label="Close resume">✕</button>
+            <button className="btn cv-close" ref={closeBtn} onClick={() => setOpen(false)} aria-label="Close resume"><span /><span /></button>
           </div>
         </div>
-        <iframe className="cv-frame" src={links.resume} title="Kingsley Ani resume" />
+        <iframe className="cv-frame" src={links.resume} title="Kingsley Ani resume" onLoad={onFrameLoad} />
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

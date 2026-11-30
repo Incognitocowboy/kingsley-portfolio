@@ -12,6 +12,7 @@ export const profile = {
 };
 
 export const links = {
+  email: 'kingsleynick90@gmail.com', // shown on the contact section as a fallback to the form
   github: 'https://github.com/Incognitocowboy',
   linkedin: 'https://www.linkedin.com/in/kingsley-ani-62a58a209',
   resume: '/resume.html', // shown in the on-site CV viewer — edit public/resume.html
@@ -24,6 +25,7 @@ export const stack = ['TYPESCRIPT', 'REACT', 'NEXT.JS', 'NODE.JS', 'PYTHON', 'PO
 export type Project = {
   title: string;
   year: string;
+  blurb: string; // one line: what it is and what you did (keep in step with the resume)
   stack: string;
   color: string; // accent color for hover glow + waveform
   cover: string; // any CSS background; shows behind the image, or alone when there is none
@@ -35,6 +37,7 @@ export const projects: Project[] = [
   {
     title: '161 Archive',
     year: '2024',
+    blurb: 'Storefront for a shop selling one-of-a-kind vintage pieces. Freelance build, from mockups to launch.',
     stack: 'E-commerce · Vintage store',
     color: '#ffb627',
     cover: 'linear-gradient(150deg,#1a1410,#5a3a22 45%,#ffb627 120%)',
@@ -44,6 +47,7 @@ export const projects: Project[] = [
   {
     title: 'Made to Order Planner',
     year: '2026',
+    blurb: 'Plans each day’s work for makers who build to order, so orders finish on time and at-risk due dates show up early.',
     stack: 'Next.js · Supabase · Tailwind',
     color: '#21e6ff',
     cover: 'linear-gradient(135deg,#0b2a33 0%,#0a8fb0 45%,#c6ff3d 130%)',
@@ -53,6 +57,7 @@ export const projects: Project[] = [
   {
     title: 'SteezeNYC Website',
     year: '2025',
+    blurb: 'SteezeNYC’s main content platform, built from the ground up with React and Node.js. I still run it.',
     stack: 'React · Node.js · Media site',
     color: '#ff2e88',
     cover: 'linear-gradient(140deg,#0b0a10 0%,#3a0a2a 40%,#ff2e88 110%)',
@@ -61,6 +66,7 @@ export const projects: Project[] = [
   {
     title: 'Email Management AI Agent',
     year: '2026',
+    blurb: 'Sorts incoming email, drafts replies and summarizes long threads to cut inbox time.',
     stack: 'AI agent · LLM APIs · Next.js',
     color: '#c6ff3d',
     cover: 'radial-gradient(circle at 70% 30%,#c6ff3d,#2f5a00 45%,#0b0a10 85%)',
@@ -69,6 +75,7 @@ export const projects: Project[] = [
   {
     title: 'This Portfolio',
     year: '2026',
+    blurb: 'This site: a Web Audio synth with zero dependencies, a live visualizer and an in-page CV viewer.',
     stack: 'React · Web Audio · Canvas',
     color: '#8a5cff',
     cover: 'linear-gradient(135deg,#0b0a10 0%,#2a1450 45%,#8a5cff 85%,#c6ff3d 135%)',
@@ -77,13 +84,25 @@ export const projects: Project[] = [
   },
 ];
 
-export type Job = { from: string; to: string; title: string; org: string; tag: string; current?: boolean; url?: string };
+export type Job = { from: string; to: string; title: string; org: string; tag: string; current?: boolean; url?: string; points?: string[] };
 
 export const experience: Job[] = [
-  { from: 'JAN 2025', to: '— NOV 2026', title: 'Full-stack Developer', org: 'SteezeNYC · New York, NY', tag: 'REACT · NODE', current: true },
-  { from: '2022', to: '— 2024', title: 'Freelance Front-end Developer', org: 'Self-employed · client sites incl. 161 Archive', tag: 'FREELANCE', url: 'https://161archive.com' },
+  {
+    from: 'JAN 2025', to: '— PRESENT', title: 'Full-stack Developer', org: 'SteezeNYC · New York, NY', tag: 'REACT · NODE', current: true,
+    points: [
+      'Built the company’s website from the ground up with React and Node.js; it’s now the main platform for SteezeNYC’s content.',
+      'Built the REST APIs and data models behind its articles, media and user accounts.',
+    ],
+  },
+  {
+    from: '2022', to: '— 2024', title: 'Freelance Front-end Developer', org: 'Self-employed · client sites incl. 161 Archive', tag: 'FREELANCE', url: 'https://161archive.com',
+    points: ['Designed and built responsive, mobile-first sites for small businesses, from first mockups to launch.'],
+  },
   { from: 'JAN 2023', to: 'CERTIFIED', title: 'Full-stack JavaScript Certifications', org: 'Noble Desktop · React, Node/Express, MongoDB', tag: 'CERTIFICATIONS' },
-  { from: 'NOV 2020', to: '— DEC 2021', title: 'Legal Assistant', org: 'Adey Law Firm · Sugar Land, TX · managed the firm website', tag: 'WEBSITE' },
+  {
+    from: 'NOV 2020', to: '— DEC 2021', title: 'Legal Assistant', org: 'Adey Law Firm · Sugar Land, TX', tag: 'WEBSITE',
+    points: ['Managed the firm’s website, keeping practice areas, attorney bios and contact details current.'],
+  },
   { from: '2018', to: '— 2021', title: 'Electrical & Computer Engineering', org: 'University of Houston · GPA 3.46', tag: 'EDUCATION' },
 ];
 

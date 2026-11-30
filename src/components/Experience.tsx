@@ -8,7 +8,10 @@ export default function Experience() {
         {experience.map((j) => (
           <li key={j.title + j.from}>
             <div className="date">{j.from}<small>{j.to}</small></div>
-            <div className="city">{j.title}<small>{j.org}</small></div>
+            <div className="city">
+              {j.title}<small>{j.org}</small>
+              {j.points && <ul className="points">{j.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>}
+            </div>
             <span className={`tag${j.current ? ' sold' : ''}`}>{j.tag}</span>
             {j.url
               ? <a className="btn chip" href={j.url} target="_blank" rel="noopener">Visit ↗</a>
