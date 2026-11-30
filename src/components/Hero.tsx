@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { analyser, getState, setBoth } from '../audio/engine';
 import { links, profile } from '../data/content';
 import { useEngine } from '../useEngine';
+import { cvLinkProps } from './CvViewer';
 
 function Visualizer() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -35,7 +36,7 @@ function Visualizer() {
 export default function Hero() {
   const { A, B, bpm } = useEngine();
   const live = A || B;
-  const drop = () => {
+  const play = () => {
     setBoth(!live);
     if (!live) document.getElementById('decks')?.scrollIntoView();
   };
@@ -43,13 +44,18 @@ export default function Hero() {
     <header className="hero" id="hero">
       <Visualizer />
       <div className="hero-inner">
-        <div className="kicker">{profile.role}</div>
-        <h1 className="glitch" data-text={profile.name}>{profile.name}</h1>
+        <h1 className="glitch" data-text={profile.name} aria-label={profile.fullName}>{profile.name}</h1>
+        <p className="hero-role">
+          <span>{profile.fullName}</span><span>{profile.role}</span><span>{profile.location}</span>
+        </p>
         <p className="tagline">{profile.tagline} <b>{bpm} BPM</b>.</p>
         <div className="hero-cta">
-          <button className="btn hotpink" onClick={drop}>{live ? '■ Stop' : '▶ Drop the beat'}</button>
-          <a className="btn" href="#mixes">View projects</a>
-          {links.github && <a className="btn" href={links.github} target="_blank" rel="noopener">GitHub ↗</a>}
+          <a className="btn hotpink" {...cvLinkProps()}>View CV</a>
+          <a className="btn" href="#book">Hire me</a>
+        </div>
+        <div className="hero-more">
+          <button type="button" onClick={play}>{live ? '■ Stop the music' : '▶ Play the decks'}</button>
+          {links.github && <a href={links.github} target="_blank" rel="noopener">GitHub ↗</a>}
         </div>
       </div>
       <div className="scroll-hint">SCROLL ↓</div>

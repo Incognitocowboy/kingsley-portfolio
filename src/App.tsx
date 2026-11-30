@@ -43,10 +43,10 @@ export default function App() {
       <Nav />
       <Hero />
       <Marquee />
-      <Decks />
       <Projects />
       <Experience />
       <About />
+      <Decks />
       <Contact />
       <Footer />
       <CvViewer />

@@ -81,8 +81,8 @@ export default function Decks() {
   const p = getParams();
   return (
     <section id="decks">
-      <div className="sec-head reveal"><span className="num">01</span><h2>Take the decks</h2>
-        <p>A tiny synth engine I built with the Web Audio API: no samples, no libraries. Hit play on both decks, ride the crossfader, twist the filter. Drag a platter to scratch.</p></div>
+      <div className="sec-head reveal"><span className="num">04</span><h2>Play the decks</h2>
+        <p>Something I built for fun: a tiny synth engine with the Web Audio API: no samples, no libraries. Hit play on both decks, ride the crossfader, twist the filter. Drag a platter to scratch.</p></div>
 
       <div className="console reveal">
         <Deck id="A" color="var(--pink)" sub="DRUMS · 4/4" />

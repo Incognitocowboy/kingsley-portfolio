@@ -17,10 +17,11 @@ function Card({ p, i }: { p: Project; i: number }) {
       style={{ '--mc': p.color, '--cover': p.cover, transitionDelay: `${(i % 3) * 80}ms` } as React.CSSProperties}
       onPointerMove={tilt} onPointerLeave={(e) => { e.currentTarget.style.transform = ''; }}
     >
-      <div className="cover">
+      <div className={`cover${p.image ? ' has-shot' : ''}`}>
+        {p.image && <img className="shot" src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" decoding="async" width={800} height={800} />}
         {p.url
-          ? <a className="play-o" href={p.url} {...ext} title={`Visit ${p.title}`} style={{ textDecoration: 'none' }}>↗</a>
-          : <div className="play-o">↗</div>}
+          ? <a className="play-o" href={p.url} {...ext} aria-label={`Open ${p.title}`} title={`Open ${p.title}`} style={{ textDecoration: 'none' }}>↗</a>
+          : <span className="soon">Link coming soon</span>}
       </div>
       <h3>{p.url ? <a href={p.url} {...ext} style={{ color: 'inherit', textDecoration: 'none' }}>{p.title} ↗</a> : p.title}</h3>
       <div className="meta"><span>{p.stack}</span><span>{p.year}</span></div>
@@ -32,7 +33,7 @@ function Card({ p, i }: { p: Project; i: number }) {
 export default function Projects() {
   return (
     <section id="mixes">
-      <div className="sec-head reveal"><span className="num">02</span><h2>Projects</h2><p>The tracklist: things I've built and shipped. Hover a card.</p></div>
+      <div className="sec-head reveal"><span className="num">01</span><h2>Projects</h2><p>Things I've built and shipped.</p></div>
       <div className="mixes">{projects.map((p, i) => <Card key={p.title} p={p} i={i} />)}</div>
     </section>
   );

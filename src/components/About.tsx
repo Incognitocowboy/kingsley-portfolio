@@ -28,7 +28,7 @@ export default function About() {
     <section id="about">
       <div className="about">
         <div className="reveal">
-          <div className="sec-head"><span className="num">04</span><h2>About</h2></div>
+          <div className="sec-head"><span className="num">03</span><h2>About</h2></div>
           {about.map((html, i) => <p key={i} dangerouslySetInnerHTML={{ __html: html }} />)}
           <a className="btn" {...cvLinkProps()}>View CV</a>
         </div>

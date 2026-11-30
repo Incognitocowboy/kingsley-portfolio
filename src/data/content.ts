@@ -5,7 +5,9 @@
 
 export const profile = {
   name: 'KINGSLEY',
-  role: 'Software Developer · Full-stack · Builder',
+  fullName: 'Kingsley Ani',
+  role: 'Full-stack developer',
+  location: 'Brooklyn, NY',
   tagline: 'I mix clean code, fast UIs and solid backends. Shipping at',
 };
 
@@ -16,14 +18,16 @@ export const links = {
   cv: '/cv.pdf', // PDF download, printed from public/resume.html — run `npm run cv` after editing
 };
 
-export const stack = ['TYPESCRIPT', 'REACT', 'NODE', 'PYTHON', 'GO', 'POSTGRES', 'DOCKER'];
+// Keep in step with the Skills section of public/resume.html.
+export const stack = ['TYPESCRIPT', 'REACT', 'NEXT.JS', 'NODE.JS', 'PYTHON', 'POSTGRES', 'SUPABASE', 'STRIPE', 'AI APIS'];
 
 export type Project = {
   title: string;
   year: string;
   stack: string;
   color: string; // accent color for hover glow + waveform
-  cover: string; // any CSS background (gradient or url(...))
+  cover: string; // any CSS background; shows behind the image, or alone when there is none
+  image?: string; // screenshot in public/projects/, square, about 800×800
   url?: string; // live link; leave out for no link
 };
 
@@ -35,6 +39,7 @@ export const projects: Project[] = [
     color: '#ffb627',
     cover: 'linear-gradient(150deg,#1a1410,#5a3a22 45%,#ffb627 120%)',
     url: 'https://161archive.com',
+    image: '/projects/161-archive.jpg',
   },
   {
     title: 'Made to Order Planner',
@@ -43,6 +48,7 @@ export const projects: Project[] = [
     color: '#21e6ff',
     cover: 'linear-gradient(135deg,#0b2a33 0%,#0a8fb0 45%,#c6ff3d 130%)',
     url: 'https://made-to-order-planner.vercel.app',
+    image: '/projects/made-to-order.jpg',
   },
   {
     title: 'SteezeNYC Website',
@@ -60,7 +66,15 @@ export const projects: Project[] = [
     cover: 'radial-gradient(circle at 70% 30%,#c6ff3d,#2f5a00 45%,#0b0a10 85%)',
     // url: 'https://….vercel.app', // TODO: add once hosted on Vercel
   },
-  { title: 'This Portfolio', year: '2026', stack: 'React · Web Audio · Canvas', color: '#21e6ff', cover: 'conic-gradient(#21e6ff 0 25%,#0b0a10 0 50%,#ff2e88 0 75%,#0b0a10 0)', url: 'https://github.com/Incognitocowboy' },
+  {
+    title: 'This Portfolio',
+    year: '2026',
+    stack: 'React · Web Audio · Canvas',
+    color: '#8a5cff',
+    cover: 'linear-gradient(135deg,#0b0a10 0%,#2a1450 45%,#8a5cff 85%,#c6ff3d 135%)',
+    url: 'https://github.com/Incognitocowboy/kingsley-portfolio', // source code
+    image: '/projects/portfolio.jpg',
+  },
 ];
 
 export type Job = { from: string; to: string; title: string; org: string; tag: string; current?: boolean; url?: string };
@@ -75,14 +89,14 @@ export const experience: Job[] = [
 
 export const about = [
   "I'm a <b>software developer</b> who builds products like DJs build sets: layer by layer, keeping the tempo steady, and always reading the room (users).",
-  'I work across the stack, from <b>React</b> interfaces with tactile animations to <b>Node</b> and <b>Go</b> services on <b>Postgres</b>. I care about performance, accessibility and code that the next person can read.',
+  'I work across the stack: <b>React</b> and <b>Next.js</b> interfaces, <b>Node.js</b> APIs on <b>Postgres</b> and <b>Supabase</b>, and AI features built on the <b>OpenAI</b> and <b>Anthropic</b> APIs. I care about performance, accessibility and code that the next person can read.',
 ];
 
 export const stats = [
   { value: 6, suffix: '', label: 'Years coding' },
   { value: 20, suffix: '', label: 'Projects shipped' },
-  { value: 5, suffix: 'k', label: 'Commits / year' },
-  { value: 99, suffix: '%', label: 'Uptime vibes' },
+  { value: 3, suffix: '', label: 'JS certifications' },
+  { value: 3, suffix: '', label: 'Years of engineering at UH' },
 ];
 
 export const contactTypes = ['Full-time', 'Contract', 'Freelance', 'Just saying hi'];
