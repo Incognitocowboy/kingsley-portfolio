@@ -45,6 +45,16 @@ export const projects: Project[] = [
     image: '/projects/ghost-job-detector.jpg',
   },
   {
+    title: 'NYC Disruption Map',
+    year: '2026',
+    blurb: 'Live map of subway delays, outages and service alerts across New York. Delays are calculated from live train positions, and the map updates itself within a second.',
+    stack: 'Next.js · PostGIS · GTFS-realtime',
+    color: '#ff5a4e',
+    cover: 'linear-gradient(150deg,#0b0a10 0%,#3a1512 50%,#ff5a4e 130%)',
+    url: 'https://nyc-disruption-map.vercel.app',
+    image: '/projects/nyc-disruption-map.jpg',
+  },
+  {
     title: '161 Archive',
     year: '2024',
     blurb: 'Storefront for a shop selling one-of-a-kind vintage pieces. Freelance build, from mockups to launch.',
