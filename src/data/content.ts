@@ -35,6 +35,16 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: 'Ghost Job Detector',
+    year: '2026',
+    blurb: 'Checks a job posting for scam signs and ghost-job patterns, with a plain-English reason for every flag. Catches reposts with SimHash and adds an optional AI second opinion.',
+    stack: 'Next.js · Postgres · Claude API',
+    color: '#4fe3b5',
+    cover: 'linear-gradient(145deg,#1b1714 0%,#1f4a40 50%,#4fe3b5 130%)',
+    url: 'https://ghost-job-detector-app.vercel.app',
+    image: '/projects/ghost-job-detector.jpg',
+  },
+  {
     title: '161 Archive',
     year: '2024',
     blurb: 'Storefront for a shop selling one-of-a-kind vintage pieces. Freelance build, from mockups to launch.',
