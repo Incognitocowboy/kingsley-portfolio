@@ -84,15 +84,6 @@ export const projects: Project[] = [
     // url: 'https://…', // TODO: add the live link
   },
   {
-    title: 'Email Management AI Agent',
-    year: '2026',
-    blurb: 'Sorts incoming email, drafts replies and summarizes long threads to cut inbox time.',
-    stack: 'AI agent · LLM APIs · Next.js',
-    color: '#c6ff3d',
-    cover: 'radial-gradient(circle at 70% 30%,#c6ff3d,#2f5a00 45%,#0b0a10 85%)',
-    // url: 'https://….vercel.app', // TODO: add once hosted on Vercel
-  },
-  {
     title: 'This Portfolio',
     year: '2026',
     blurb: 'This site: a Web Audio synth with zero dependencies, a live visualizer and an in-page CV viewer.',
