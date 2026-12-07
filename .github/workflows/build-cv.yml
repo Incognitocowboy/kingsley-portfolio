@@ -1,0 +1,55 @@
+# Rebuilds public/cv.pdf from public/resume.html whenever the resume changes,
+# so the downloadable CV never drifts from the on-site one.
+name: Build CV PDF
+
+on:
+  push:
+    branches: [main]
+    paths: [public/resume.html]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install fonts and PDF tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-liberation poppler-utils
+          # resume.html asks for Helvetica Neue; Liberation Sans has the same metrics.
+          mkdir -p ~/.config/fontconfig
+          cat > ~/.config/fontconfig/fonts.conf <<'XML'
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+          <fontconfig>
+            <match target="pattern">
+              <test name="family"><string>Helvetica Neue</string></test>
+              <edit name="family" mode="assign" binding="strong"><string>Liberation Sans</string></edit>
+            </match>
+          </fontconfig>
+          XML
+          fc-cache -f
+          fc-match "Helvetica Neue"
+
+      - name: Print resume.html to PDF
+        run: google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer --print-to-pdf=public/cv.pdf "file://$PWD/public/resume.html"
+
+      - name: Check the CV is one page
+        run: |
+          pages=$(pdfinfo public/cv.pdf | awk '/^Pages:/{print $2}')
+          echo "Pages: $pages"
+          test "$pages" = "1"
+
+      - name: Commit the new PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add public/cv.pdf
+          git diff --cached --quiet && { echo "No change"; exit 0; }
+          git commit -m "Rebuild cv.pdf from resume.html"
+          git push
