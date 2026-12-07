@@ -72,17 +72,17 @@
 <div class="item">
   <div class="row"><div><b>SteezeNYC</b> · <span class="role">Full-stack Developer</span> · New York, NY</div><div class="when">Jan 2025 – Present</div></div>
   <ul>
-    <li>Built the company’s website from the ground up with React and Node.js, then maintained and grew it as the main platform for SteezeNYC’s content.</li>
+    <li>Built the company’s website from scratch with React and Node.js; it is now SteezeNYC’s main content platform.</li>
     <li>Developed REST APIs and database models for articles, media assets and user accounts.</li>
     <li>Built internal publishing tools that let the editorial team create, schedule and update content without help from engineers.</li>
-    <li>Improved page speed and SEO for content pages through server-side rendering, image optimization and structured metadata.</li>
+    <li>Improved page speed and SEO with server-side rendering, image optimization and structured metadata.</li>
     <li>Integrated analytics, email newsletters and e-commerce checkout; shipped campaign landing pages with design and content teams.</li>
   </ul>
 </div>
 <div class="item">
   <div class="row"><div><b>Freelance</b> · <span class="role">Front-end Developer</span> · Self-employed</div><div class="when">2022 – 2024</div></div>
   <ul>
-    <li>Designed and built responsive, mobile-first websites for small-business clients, from first mockups to launch and ongoing updates.</li>
+    <li>Designed and built responsive, mobile-first websites for small-business clients, from mockups to launch.</li>
     <li>Built the storefront for <b>161 Archive</b> (161archive.com), an online shop for one-of-a-kind vintage pieces.</li>
     <li>Turned client designs and feedback into polished, accessible interfaces using React, JavaScript, HTML and CSS; handled hosting, domains and deployments.</li>
   </ul>
@@ -90,33 +90,38 @@
 <div class="item">
   <div class="row"><div><b>Adey Law Firm</b> · <span class="role">Legal Assistant</span> · Sugar Land, TX</div><div class="when">Nov 2020 – Dec 2021</div></div>
   <ul>
-    <li>Managed and updated the firm’s website, keeping practice-area pages, attorney bios and contact details accurate and current.</li>
-    <li>Drafted, formatted and proofread legal documents, letters and filings for attorney review.</li>
-    <li>Organized client files, case records and court deadlines; scheduled consultations and handled client calls and emails.</li>
+    <li>Managed the firm’s website, keeping practice areas, attorney bios and contact details current.</li>
   </ul>
 </div>
 
 <h2>Projects</h2>
 <div class="item">
-  <div class="row"><div><b>Made to Order Planner</b> · <span class="tech">Next.js, Supabase, Tailwind CSS</span></div><div class="when">made-to-order-planner.vercel.app</div></div>
+  <div class="row"><div><b>NYC Disruption Map</b> · <span class="tech">Next.js, TypeScript, PostGIS, GTFS-realtime</span></div><div class="when">nyc-disruption-map.vercel.app</div></div>
   <ul>
-    <li>Mobile-first scheduling app for makers who build to order: plans each day’s work so orders finish on time and flags at-risk due dates early.</li>
-    <li>Supabase email/password and magic-link auth; a tested scheduler that splits long tasks across days around working hours, days off and shipping buffers.</li>
+    <li>Live map of NYC subway delays, outages and service alerts. A Node worker ingests six public feeds into one PostGIS table with idempotent, hash-checked upserts.</li>
+    <li>Computes subway delays by matching live trains to their scheduled trips, and pushes changes to every open browser in about a second via Postgres LISTEN/NOTIFY and Server-Sent Events.</li>
+    <li>PostGIS queries for “near me” results, DBSCAN clustering and report de-duplication; unit-tested feed adapters.</li>
   </ul>
 </div>
 <div class="item">
-  <div class="row"><div><b>Email Management AI Agent</b> · <span class="tech">Next.js, LLM APIs</span></div><div class="when">2026</div></div>
-  <ul><li>AI agent that sorts incoming email, drafts replies and summarizes long threads to cut inbox time.</li></ul>
+  <div class="row"><div><b>Ghost Job Detector</b> · <span class="tech">Next.js, TypeScript, Postgres, Drizzle, Claude API</span></div><div class="when">ghost-job-detector-app.vercel.app</div></div>
+  <ul>
+    <li>Scores job postings with 20 explainable scam and ghost-job rules and highlights the exact text behind each flag; imports postings from the Greenhouse, Lever and Ashby APIs.</li>
+    <li>Catches edited reposts with 64-bit SimHash and a Postgres bit-count near-duplicate search; 25 unit and database integration tests run in CI.</li>
+    <li>Optional Claude second opinion with schema-validated structured output, protected by per-IP and daily rate limits.</li>
+  </ul>
 </div>
 <div class="item">
-  <div class="row"><div><b>Developer Portfolio</b> · <span class="tech">React, TypeScript, Web Audio API</span></div><div class="when">2026</div></div>
-  <ul><li>Interactive DJ-themed portfolio with a from-scratch synth, live visualizer and a working contact form.</li></ul>
+  <div class="row"><div><b>Made to Order Planner</b> · <span class="tech">Next.js, Supabase, Tailwind CSS</span></div><div class="when">made-to-order-planner.vercel.app</div></div>
+  <ul>
+    <li>Scheduling app for made-to-order makers with Supabase auth and a tested scheduler that plans work around due dates.</li>
+  </ul>
 </div>
 
 <h2>Education &amp; Certifications</h2>
 <div class="item">
   <div class="row"><div><b>University of Houston</b> · <span class="role">Coursework toward B.S. in Electrical and Computer Engineering</span></div><div class="when">2018 – 2021</div></div>
-  <ul><li>Completed 3 years of study · GPA 3.46 · Computer Organization &amp; Architecture, Digital Logic, Programming I &amp; II, Operating Systems</li></ul>
+  <ul><li>Completed 3 years of study · GPA 3.46 · Computer Architecture, Digital Logic, Programming I &amp; II, Operating Systems</li></ul>
 </div>
 <div class="item">
   <div class="row"><div><b>Noble Desktop</b> · React Development Bootcamp; JavaScript Development with Node, Express &amp; MongoDB; JavaScript Programming Bootcamp</div><div class="when">Dec 2022 – Jan 2023</div></div>
