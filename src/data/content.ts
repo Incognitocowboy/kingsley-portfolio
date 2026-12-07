@@ -132,8 +132,8 @@ export const about = [
 ];
 
 export const stats = [
-  { value: 6, suffix: '', label: 'Years coding' },
-  { value: 20, suffix: '', label: 'Projects shipped' },
+  { value: 3, suffix: '+', label: 'Years building for clients' },
+  { value: 4, suffix: '', label: 'Live projects' },
   { value: 3, suffix: '', label: 'JS certifications' },
   { value: 3, suffix: '', label: 'Years of engineering at UH' },
 ];
