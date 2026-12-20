@@ -55,6 +55,16 @@ export const projects: Project[] = [
     image: '/projects/nyc-disruption-map.jpg',
   },
   {
+    title: 'Errand Agent',
+    year: '2026',
+    blurb: 'Browser agent that runs errands like finding the cheapest flight, explains every step with a screenshot, and stops itself before anything that buys, books or submits.',
+    stack: 'Python · Playwright · Claude API',
+    color: '#ff7a1a',
+    cover: 'linear-gradient(150deg,#0b1726 0%,#1f4a6b 50%,#ff7a1a 130%)',
+    url: 'https://github.com/Incognitocowboy/errand-agent', // README links the case study
+    image: '/projects/errand-agent.jpg',
+  },
+  {
     title: '161 Archive',
     year: '2024',
     blurb: 'Storefront for a shop selling one-of-a-kind vintage pieces. Freelance build, from mockups to launch.',
