@@ -65,6 +65,16 @@ export const projects: Project[] = [
     image: '/projects/errand-agent.jpg',
   },
   {
+    title: 'Ask the 10-K',
+    year: '2026',
+    blurb: 'Answers questions about Apple, Microsoft and Nvidia’s annual reports with cited sources. Re-ranking lifted top-5 retrieval from 62% to 79% on a 42-question eval.',
+    stack: 'Python · RAG · Claude API',
+    color: '#3d8bff',
+    cover: 'linear-gradient(150deg,#0b0a10 0%,#14284a 50%,#3d8bff 130%)',
+    url: 'https://ask-the-10k.streamlit.app', // the app's toolbar links to the GitHub repo
+    image: '/projects/ask-the-10k.jpg',
+  },
+  {
     title: '161 Archive',
     year: '2024',
     blurb: 'Storefront for a shop selling one-of-a-kind vintage pieces. Freelance build, from mockups to launch.',
